@@ -163,3 +163,25 @@ Did:
 Results (numbers worth keeping): none new.
 Open issues: tag push (Palmer). R7 (Ari, Monday writing).
 Next: Monday. P7 sections 3, 8, 9; P8 assemble and edit; presentation Tuesday.
+
+## 2026-12-10 14:10  main
+Did:
+- Presentation graded 100/100 (second in the peer vote). Niusha's feedback: a hedge capacity analysis from posted
+  order books, and a more detailed comparison with SOFR options. Both done under decision 008 (proposed, R17, R18).
+- `src/capacity.py`: historical capacity proxy from the committed Kalshi candles (leg open interest and 20-day
+  average volume on every 90-day index leg-day).
+- `src/capacity_live.py`: walked the Kalshi and Polymarket books posted 2026-12-10 13:45 ET (the day after the
+  9 Dec hike to 4.00-4.25%). Raw books are in `raw/books/20261210_1345/` (gitignored, cannot be re-pulled;
+  kept outside the repo).
+- `src/mpt_dist.py`: Kalshi ladder vs Atlanta Fed MPT P(cut) and P(hike) by SOFR window, meetings joined
+  comonotonically.
+- Final 4-page paper: `docs/reports/final/ECE473_Final_Report.docx` (text about 1,620 words; 4 figures and 5
+  tables outside the limit).
+Results (numbers worth keeping, not yet in `numbers.md`):
+- Capacity, hedge <= 10% of leg OI, median day: CUT90 9.3 futures (IQR 4.6 to 22.9), HIKE90 6.3 (1.8 to 14.1);
+  at 20% of 20-day volume 0.18 and 0.12 futures per day; far leg binds on 65% and 64% of days.
+- Posted books 2026-12-10: Kalshi 8 / 3, Polymarket 15 / 2, both 27 / 6 futures (CUT90 / HIKE90) before one-way
+  cost over the mid passes $3.88.
+- MPT next window, 361 days: P(cut) MAE 6.7pp, corr 0.93; P(hike) MAE 7.3pp, corr 0.93, Kalshi 4.3pp lower.
+Open issues: R17, R18 (accept 008); then add these numbers to `numbers.md` and tag `results-final-2`.
+Next: team review of the paper, submit.
